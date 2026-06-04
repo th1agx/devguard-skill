@@ -4,19 +4,27 @@ DevGuard can be used project-locally or as a reusable skill.
 
 ## Project-Local
 
-Clone inside a project:
+Recommended install inside a project:
 
 ```bash
-git clone https://github.com/th1agx/devguard-skill.git devguard-skill
+git clone https://github.com/th1agx/devguard-skill.git .devguard
 ```
 
 Then tell the agent:
 
 ```text
-Use ./devguard-skill/SKILL.md as your workflow for this task.
+Use ./.devguard/SKILL.md as your workflow for this task.
 ```
 
-Note for Node.js projects: some test runners discover files by name. If installing `devguard-skill/` inside the repository causes helper scripts to be picked up by tests or builds, configure the test command to target the project test folder explicitly, or install DevGuard in a tooling-ignored folder and reference `SKILL.md` from there.
+Alternative tooling-safe path:
+
+```bash
+git clone https://github.com/th1agx/devguard-skill.git tools/devguard-skill
+```
+
+Use `devguard-skill/` at the project root only when you know the project's test runner and build tooling will ignore that folder, or when you need compatibility with older examples.
+
+Note for Node.js projects: some test runners discover files by name. If installing DevGuard inside the repository causes helper scripts to be picked up by tests or builds, configure the test command to target the project test folder explicitly, or install DevGuard in `.devguard/` or `tools/devguard-skill/` and reference `SKILL.md` from there.
 
 ## Codex
 
@@ -41,10 +49,10 @@ Then ask Codex to use DevGuard Skill.
 Add DevGuard as a submodule inside a project:
 
 ```bash
-git submodule add https://github.com/th1agx/devguard-skill.git devguard-skill
+git submodule add https://github.com/th1agx/devguard-skill.git .devguard
 ```
 
-Then reference `./devguard-skill/SKILL.md` in the agent prompt.
+Then reference `./.devguard/SKILL.md` in the agent prompt.
 
 ## Download ZIP
 
@@ -52,7 +60,7 @@ Then reference `./devguard-skill/SKILL.md` in the agent prompt.
 - Click `Code`.
 - Click `Download ZIP`.
 - Extract it inside your project.
-- Rename the extracted folder to `devguard-skill`.
+- Rename the extracted folder to `.devguard` or move it to `tools/devguard-skill`.
 
 ## Claude Code
 
@@ -71,8 +79,8 @@ Paste `SKILL.md` and only the specific prompt/template needed for the task.
 Run:
 
 ```bash
-python devguard-skill/scripts/detect-stack.py .
-python devguard-skill/scripts/project-map.py . --output reports/task-map.md
+python .devguard/scripts/detect-stack.py .
+python .devguard/scripts/project-map.py . --output reports/task-map.md
 ```
 
 For local development on Windows paths with spaces, quote the folder when needed:
@@ -84,7 +92,7 @@ python "D:\Programação\DevGuard Skill\scripts\validate-devguard.py" "D:\Progra
 Full self-validation:
 
 ```bash
-python devguard-skill/scripts/validate-devguard.py devguard-skill
+python .devguard/scripts/validate-devguard.py .devguard
 ```
 
 The self-validation report is written to `reports/devguard-validation-report.md`.

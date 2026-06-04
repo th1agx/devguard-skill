@@ -1,0 +1,44 @@
+name: Validate DevGuard
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate DevGuard
+        run: python scripts/validate-devguard.py
+
+      - name: Detect stack
+        run: python scripts/detect-stack.py
+
+      - name: Generate project map
+        run: python scripts/project-map.py . --output reports/task-map.md
+
+      - name: Dry-run tests
+        run: python scripts/run-tests.py --dry-run
+
+      - name: Stress script help
+        run: node scripts/stress-test.js --help
+

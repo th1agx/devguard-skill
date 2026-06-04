@@ -28,19 +28,43 @@ Agentes de IA muitas vezes avançam rápido demais: inferem arquitetura a partir
 - `docs/`: instalação, workflow, comandos e compatibilidade.
 - `examples/`: notas de adaptação para Laravel, Node e Python.
 
+## Core E Tools
+
+DevGuard Skill Core:
+
+- `SKILL.md`
+- `prompts/`
+- `templates/`
+- Workflow map -> spec -> plan -> implement -> test -> review -> final report
+
+DevGuard Tools:
+
+- `scripts/detect-stack.py`
+- `scripts/project-map.py`
+- `scripts/run-tests.py`
+- `scripts/smoke-test.py`
+- `scripts/stress-test.js`
+- `scripts/validate-devguard.py`
+
+A skill pode ser usada sem scripts, desde que o agente carregue `SKILL.md` no contexto e siga o workflow manualmente. Os scripts ajudam a produzir evidências, reduzir ambiguidade e automatizar checks básicos.
+
 ## Instalação Em Um Projeto
 
-Clone dentro do projeto:
+Instalação recomendada dentro de um projeto:
 
 ```bash
-git clone https://github.com/th1agx/devguard-skill.git devguard-skill
+git clone https://github.com/th1agx/devguard-skill.git .devguard
 ```
 
 Depois diga ao agente:
 
 ```text
-Use ./devguard-skill/SKILL.md as the workflow for this task.
+Use ./.devguard/SKILL.md as the workflow for this task.
 ```
+
+Também é seguro instalar em `tools/devguard-skill/` quando o projeto já usa `.devguard/` para outra finalidade.
+
+Evite instalar em `devguard-skill/` na raiz quando o projeto usa test runners ou build tools que varrem subpastas automaticamente. Alguns runners podem descobrir arquivos auxiliares pelo nome, especialmente em projetos Node.js. Use `devguard-skill/` na raiz apenas quando você souber que a ferramenta de testes/build ignora essa pasta ou quando quiser compatibilidade direta com exemplos antigos.
 
 Instalação global para Codex no Linux, macOS ou Git Bash:
 
@@ -59,7 +83,7 @@ git clone https://github.com/th1agx/devguard-skill.git "$HOME\.codex\skills\devg
 Usar como Git submodule:
 
 ```bash
-git submodule add https://github.com/th1agx/devguard-skill.git devguard-skill
+git submodule add https://github.com/th1agx/devguard-skill.git .devguard
 ```
 
 Baixar ZIP pelo GitHub:
@@ -68,14 +92,14 @@ Baixar ZIP pelo GitHub:
 - Clique em `Code`.
 - Clique em `Download ZIP`.
 - Extraia dentro do projeto.
-- Renomeie a pasta extraída para `devguard-skill`.
+- Renomeie a pasta extraída para `.devguard` ou mova para `tools/devguard-skill`.
 
 ## Uso Com Claude Code
 
 Exemplo de prompt:
 
 ```text
-Use DevGuard Skill from ./devguard-skill/SKILL.md. First map this project, then create a spec and implementation plan before changing code. Do not claim tests passed without command output.
+Use DevGuard Skill from ./.devguard/SKILL.md. First map this project, then create a spec and implementation plan before changing code. Do not claim tests passed without command output.
 Task: add password reset request rate limiting.
 ```
 
@@ -116,44 +140,54 @@ Cole o `SKILL.md` ou referencie o arquivo como contexto do projeto. Peça para o
 Detectar stack:
 
 ```bash
-python devguard-skill/scripts/detect-stack.py .
+python .devguard/scripts/detect-stack.py .
 ```
 
 Criar mapa técnico do projeto:
 
 ```bash
-python devguard-skill/scripts/project-map.py . --output reports/task-map.md
+python .devguard/scripts/project-map.py . --output reports/task-map.md
 ```
 
 Sugerir testes sem executar:
 
 ```bash
-python devguard-skill/scripts/run-tests.py . --dry-run
+python .devguard/scripts/run-tests.py . --dry-run
 ```
 
 Rodar testes detectados e salvar relatório:
 
 ```bash
-python devguard-skill/scripts/run-tests.py . --run
+python .devguard/scripts/run-tests.py . --run
 ```
 
 Rodar smoke checks a partir de uma config JSON:
 
 ```bash
-python devguard-skill/scripts/smoke-test.py smoke.json --output reports/smoke-test-report.md
+python .devguard/scripts/smoke-test.py smoke.json --output reports/smoke-test-report.md
 ```
 
 Rodar stress check básico:
 
 ```bash
-node devguard-skill/scripts/stress-test.js --url http://localhost:3000 --total 100 --concurrency 10 --timeout 5000
+node .devguard/scripts/stress-test.js --url http://localhost:3000 --total 100 --concurrency 10 --timeout 5000
 ```
 
 Validar a DevGuard:
 
 ```bash
-python devguard-skill/scripts/validate-devguard.py devguard-skill
+python .devguard/scripts/validate-devguard.py .devguard
 ```
+
+## Maturity Status
+
+Current status: **Practical skill with helper scripts**.
+
+- Not yet a native integration for Claude Code, Cursor, Gemini CLI, OpenCode or Copilot CLI.
+- Requires `SKILL.md` to be loaded in the agent context.
+- Validated in a Node.js test project with a real bugfix, unit tests, smoke test and stress probe.
+- CI validation is active through GitHub Actions on Ubuntu and Windows.
+- Public initial use is reasonable when users understand that DevGuard guides agents by instruction/context and does not force LLM compliance automatically.
 
 ## Real-World Validation
 
@@ -166,6 +200,10 @@ A DevGuard foi validada em um projeto Node.js separado, criado em ambiente local
 - Limitação confirmada: a skill só orienta o agente se `SKILL.md` for carregado no contexto. Ela funciona por instrução/prompt/contexto, não por mágica.
 
 Relatório completo: [reports/devguard-real-world-validation.md](reports/devguard-real-world-validation.md).
+
+## Compliance Evaluation
+
+Use [docs/compliance-score.md](docs/compliance-score.md) para pontuar de 0 a 100 se um agente realmente seguiu a DevGuard. Use [evals/agent-compliance-scenarios.md](evals/agent-compliance-scenarios.md) para testar cenários mínimos de bugfix Node, bugfix Python e alteração web/API com smoke test.
 
 ## Status De Validação
 
