@@ -1,12 +1,45 @@
-# DevGuard Skill
+<p align="center">
+  <img src="assets/devguard-skill-banner.png" alt="DevGuard Skill banner" width="100%">
+</p>
+
+<h1 align="center">DevGuard Skill</h1>
+
+<p align="center">
+  🛡️ A cross-agent development discipline skill for SDD, planning, testing, smoke checks, stress checks and evidence-based delivery.
+</p>
+
+<p align="center">
+  <a href="https://github.com/th1agx/devguard-skill/actions/workflows/validate.yml">
+    <img alt="Validation" src="https://img.shields.io/github/actions/workflow/status/th1agx/devguard-skill/validate.yml?label=validation&style=for-the-badge">
+  </a>
+  <a href="LICENSE">
+    <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge">
+  </a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.12%2B-3776ab?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white">
+  <a href="https://www.linkedin.com/in/thiagofilipeantunes/">
+    <img alt="LinkedIn Thiago Filipe" src="https://img.shields.io/badge/LinkedIn-Thiago%20Filipe-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white">
+  </a>
+</p>
+
+<p align="center">
+  <strong>🧭 Mapear.</strong>
+  <strong>📋 Especificar.</strong>
+  <strong>🧩 Planejar.</strong>
+  <strong>⚙️ Construir.</strong>
+  <strong>🧪 Testar.</strong>
+  <strong>🔍 Revisar.</strong>
+</p>
+
+<p align="center">
+  Criado por <a href="https://www.linkedin.com/in/thiagofilipeantunes/">Thiago Filipe</a>.
+</p>
 
 Uma skill de disciplina de desenvolvimento para agentes de IA, focada em SDD, planejamento, testes, smoke tests, stress tests e entrega baseada em evidências.
 
-**Descrição curta:** A cross-agent development discipline skill for SDD, planning, testing, smoke checks, stress checks and evidence-based delivery.
-
 DevGuard Skill é um workflow prático para agentes de desenvolvimento como Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI, OpenCode e outros LLMs/coding agents. Ela funciona por contexto/prompt usando o arquivo `SKILL.md`; não há integração nativa obrigatória com uma ferramenta específica.
 
-## Problema Que Resolve
+## 🎯 Problema Que Resolve
 
 Agentes de IA muitas vezes avançam rápido demais: inferem arquitetura a partir de poucos arquivos, pulam testes, editam arquivos fora do escopo e entregam confiança sem evidência. A DevGuard adiciona um caminho leve e repetível:
 
@@ -19,7 +52,7 @@ Agentes de IA muitas vezes avançam rápido demais: inferem arquitetura a partir
 7. Rodar stress checks básicos quando apropriado.
 8. Revisar o diff e entregar evidências.
 
-## O Que Está Incluído
+## 📦 O Que Está Incluído
 
 - `SKILL.md`: instruções principais para o agente.
 - `prompts/`: prompts reutilizáveis para planejamento, implementação, testes, revisão e evidências.
@@ -28,7 +61,7 @@ Agentes de IA muitas vezes avançam rápido demais: inferem arquitetura a partir
 - `docs/`: instalação, workflow, comandos e compatibilidade.
 - `examples/`: notas de adaptação para Laravel, Node e Python.
 
-## Core E Tools
+## 🧠 Core E Tools
 
 DevGuard Skill Core:
 
@@ -48,7 +81,7 @@ DevGuard Tools:
 
 A skill pode ser usada sem scripts, desde que o agente carregue `SKILL.md` no contexto e siga o workflow manualmente. Os scripts ajudam a produzir evidências, reduzir ambiguidade e automatizar checks básicos.
 
-## Instalação Em Um Projeto
+## 🚀 Instalação Em Um Projeto
 
 Instalação recomendada dentro de um projeto:
 
@@ -94,7 +127,7 @@ Baixar ZIP pelo GitHub:
 - Extraia dentro do projeto.
 - Renomeie a pasta extraída para `.devguard` ou mova para `tools/devguard-skill`.
 
-## Uso Com Claude Code
+## 🤖 Uso Com Claude Code
 
 Exemplo de prompt:
 
@@ -103,7 +136,7 @@ Use DevGuard Skill from ./.devguard/SKILL.md. First map this project, then creat
 Task: add password reset request rate limiting.
 ```
 
-## Uso Com Codex
+## 🧑‍💻 Uso Com Codex
 
 Exemplo de prompt:
 
@@ -112,7 +145,7 @@ Use the DevGuard Skill in ./devguard-skill. Follow its map -> spec -> plan -> im
 Task: fix the API validation bug described below...
 ```
 
-## Uso Com Cursor
+## ✨ Uso Com Cursor
 
 Exemplo de prompt:
 
@@ -121,7 +154,7 @@ Apply DevGuard Skill. Use ./devguard-skill/SKILL.md as the working method. Produ
 Task: refactor the invoice calculation tests to cover discounts.
 ```
 
-## Uso Genérico Com Qualquer LLM
+## 🌐 Uso Genérico Com Qualquer LLM
 
 Cole o `SKILL.md` ou referencie o arquivo como contexto do projeto. Peça para o agente usar os workflows em formato de comando:
 
@@ -135,7 +168,7 @@ Cole o `SKILL.md` ou referencie o arquivo como contexto do projeto. Peça para o
 - `/review-changes`
 - `/final-report`
 
-## Exemplos De Scripts
+## 🛠️ Exemplos De Scripts
 
 Detectar stack:
 
@@ -179,7 +212,7 @@ Validar a DevGuard:
 python .devguard/scripts/validate-devguard.py .devguard
 ```
 
-## Maturity Status
+## 📈 Maturity Status
 
 Current status: **Practical skill with helper scripts**.
 
@@ -189,7 +222,7 @@ Current status: **Practical skill with helper scripts**.
 - CI validation is active through GitHub Actions on Ubuntu and Windows.
 - Public initial use is reasonable when users understand that DevGuard guides agents by instruction/context and does not force LLM compliance automatically.
 
-## Real-World Validation
+## ✅ Real-World Validation
 
 A DevGuard foi validada em um projeto Node.js separado, criado em ambiente local para simular um usuário externo instalando a skill pela primeira vez.
 
@@ -201,11 +234,11 @@ A DevGuard foi validada em um projeto Node.js separado, criado em ambiente local
 
 Relatório completo: [reports/devguard-real-world-validation.md](reports/devguard-real-world-validation.md).
 
-## Compliance Evaluation
+## 📊 Compliance Evaluation
 
 Use [docs/compliance-score.md](docs/compliance-score.md) para pontuar de 0 a 100 se um agente realmente seguiu a DevGuard. Use [evals/agent-compliance-scenarios.md](evals/agent-compliance-scenarios.md) para testar cenários mínimos de bugfix Node, bugfix Python e alteração web/API com smoke test.
 
-## Status De Validação
+## 🧪 Status De Validação
 
 Validado em 2026-06-04 em ambiente local de desenvolvimento Windows.
 
@@ -252,7 +285,7 @@ node scripts/stress-test.js --help
 python scripts/validate-devguard.py
 ```
 
-## Notas De Adaptação
+## 🧬 Notas De Adaptação
 
 Laravel/PHP:
 
@@ -272,7 +305,7 @@ Python:
 - Testes prováveis: `pytest`, `python -m pytest` ou comandos configurados no projeto.
 - Smoke checks podem mirar FastAPI, Flask, Django ou endpoints definidos em config.
 
-## Limitações
+## ⚠️ Limitações
 
 - DevGuard não substitui revisão humana.
 - O script de stress é um diagnóstico básico, não um teste profissional de performance.
@@ -280,11 +313,11 @@ Python:
 - Formatos de instalação específicos de agentes podem exigir adaptação local.
 - Compatibilidade é documentada como orientação, exceto quando validada no runtime exato da ferramenta.
 
-## License
+## 📄 License
 
 Este projeto é licenciado sob a MIT License. Consulte o arquivo [LICENSE](LICENSE) para detalhes.
 
-## Roadmap
+## 🗺️ Roadmap
 
 - Adicionar descoberta mais rica de rotas para Laravel, Express, FastAPI e Spring.
 - Adicionar saída JSON opcional para uso em CI.
