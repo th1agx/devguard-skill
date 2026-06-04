@@ -3,8 +3,8 @@
 ## Summary
 
 - Status: passed
-- Date: 2026-06-04T18:30:34.047Z
-- URL: http://127.0.0.1:52090
+- Date: 2026-06-04T18:56:12.656Z
+- URL: http://127.0.0.1:58221
 - Total requests: 5
 - Concurrency: 2
 - Timeout: 5000 ms
@@ -13,10 +13,10 @@
 
 - Completed: 5
 - Failed: 0
-- Average latency: 16.7 ms
-- Min latency: 4.1 ms
-- Max latency: 48.3 ms
-- Total elapsed: 25.6 ms
+- Average latency: 17.4 ms
+- Min latency: 3.8 ms
+- Max latency: 48.6 ms
+- Total elapsed: 27.8 ms
 - HTTP statuses: {"200":5}
 
 ## Limitations

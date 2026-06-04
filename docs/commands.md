@@ -76,6 +76,8 @@ Output: unit test report.
 
 Safety: never mark tests passed from dry-run output.
 
+Note: if the installed `devguard-skill/` folder is discovered by the project's test runner, prefer an explicit test command that targets the app tests only, then record that command in the evidence.
+
 Example:
 
 ```text
@@ -96,6 +98,16 @@ Example:
 
 ```text
 /run-smoke-tests config=smoke.json
+```
+
+Minimal JSON config:
+
+```json
+{
+  "checks": [
+    { "name": "health", "url": "http://127.0.0.1:3000/health", "expected_status": 200 }
+  ]
+}
 ```
 
 ## /run-stress-test

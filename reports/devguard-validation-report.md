@@ -2,7 +2,7 @@
 
 ## Summary
 
-- Date: 2026-06-04T15:30:34
+- Date: 2026-06-04T15:56:13
 - Root: `D:\Programação\DevGuard Skill`
 - Overall status: passed
 - Python executable: `C:\Python312\python.exe`
@@ -26,6 +26,7 @@
 | `scripts/project-map.py` | present |
 | `scripts/run-tests.py` | present |
 | `scripts/smoke-test.py` | present |
+| `scripts/package.json` | present |
 | `scripts/stress-test.js` | present |
 
 ## Commands
@@ -132,7 +133,7 @@ Stderr:
 (no output)
 ```
 
-### `node scripts/stress-test.js --url http://127.0.0.1:52090 --total 5 --concurrency 2 --output reports/stress-test-report.md`
+### `node scripts/stress-test.js --url http://127.0.0.1:58221 --total 5 --concurrency 2 --output reports/stress-test-report.md`
 
 - Status: passed
 - Exit code: 0

@@ -32,6 +32,18 @@ Use DevGuard to keep software changes grounded, scoped and verifiable.
 
 For tiny documentation-only changes, keep the workflow lightweight but still state scope and evidence.
 
+## Evidence Requirements
+
+For every validation claim, record:
+
+- The exact command or manual check.
+- The working directory or target.
+- The status: passed, failed, blocked or not run.
+- The key output or observable result.
+- The reason for any failure, blocker or skipped check.
+
+Never convert a dry-run suggestion into a passed test. If a helper script discovers a command but does not run it, report it as suggested only.
+
 ## Safety Rules
 
 - Do not change unrelated files.
@@ -43,6 +55,7 @@ For tiny documentation-only changes, keep the workflow lightweight but still sta
 - If tests fail, investigate the likely cause before patching.
 - If the code area is critical, locate related routes, controllers, services, models, migrations, tests and config before editing.
 - If requirements are ambiguous and a safe assumption is not possible, ask a concise question.
+- If installing DevGuard inside a project affects test discovery or build tooling, document it and prefer explicit test paths or a tooling-ignored skill folder.
 
 ## Commands
 
@@ -145,6 +158,16 @@ Useful script:
 python devguard-skill/scripts/smoke-test.py smoke.json
 ```
 
+Minimal config:
+
+```json
+{
+  "checks": [
+    { "name": "health", "url": "http://127.0.0.1:3000/health", "expected_status": 200 }
+  ]
+}
+```
+
 ### /run-stress-test
 
 Objective: run a small HTTP load probe when performance or concurrency matters.
@@ -211,4 +234,3 @@ A DevGuard task is complete only when:
 - Read `docs/agent-compatibility.md` for agent-specific usage notes.
 - Use `templates/` for reports.
 - Use `scripts/` only as helpers; inspect or override them when project-specific commands are clearer.
-

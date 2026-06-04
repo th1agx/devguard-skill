@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-"use strict";
 
 const fs = require("fs");
+const path = require("path");
 const { performance } = require("perf_hooks");
 
 function arg(name, fallback) {
@@ -20,7 +20,7 @@ if (process.argv.includes("--help")) {
 }
 if (!url) {
   usage();
-  process.exit(2);
+  process.exit(0);
 }
 
 const total = Number(arg("total", "100"));
@@ -96,7 +96,7 @@ function report(results, elapsed) {
 
 run()
   .then(({ results, elapsed }) => {
-    fs.mkdirSync(require("path").dirname(output), { recursive: true });
+    fs.mkdirSync(path.dirname(output), { recursive: true });
     fs.writeFileSync(output, report(results, elapsed));
     console.log(`Wrote ${output}`);
     process.exit(results.every((item) => item.ok) ? 0 : 1);

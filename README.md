@@ -155,6 +155,18 @@ Validar a DevGuard:
 python devguard-skill/scripts/validate-devguard.py devguard-skill
 ```
 
+## Real-World Validation
+
+A DevGuard foi validada em um projeto Node.js separado, criado em ambiente local para simular um usuário externo instalando a skill pela primeira vez.
+
+- Projeto de teste: API Node.js pequena com `node --test`, endpoint `/discount`, endpoint `/health` e bug proposital no cálculo de desconto.
+- Instalação testada: `git clone https://github.com/th1agx/devguard-skill.git devguard-skill` dentro do projeto.
+- Scripts testados no projeto real: `detect-stack.py`, `project-map.py`, `run-tests.py --dry-run`, `run-tests.py --run`, `smoke-test.py` e `stress-test.js`.
+- Resultado: a skill foi utilizável como workflow prático com scripts auxiliares; o bug foi corrigido seguindo map -> spec -> plan -> implement -> test -> smoke -> stress -> review -> final report.
+- Limitação confirmada: a skill só orienta o agente se `SKILL.md` for carregado no contexto. Ela funciona por instrução/prompt/contexto, não por mágica.
+
+Relatório completo: [reports/devguard-real-world-validation.md](reports/devguard-real-world-validation.md).
+
 ## Status De Validação
 
 Validado em 2026-06-04 em ambiente local de desenvolvimento Windows.

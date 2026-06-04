@@ -58,6 +58,8 @@ def detect(root: Path) -> dict:
         for name in ("vitest", "jest", "mocha", "playwright", "cypress"):
             if name in pkg:
                 data["test_frameworks"].append(name)
+        if "node --test" in pkg:
+            data["test_frameworks"].append("node:test")
         for name in ("vite", "next", "react", "vue", "svelte", "nuxt"):
             if name in pkg:
                 data["frontend"].append(name)
@@ -126,4 +128,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

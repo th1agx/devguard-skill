@@ -16,6 +16,8 @@ Then tell the agent:
 Use ./devguard-skill/SKILL.md as your workflow for this task.
 ```
 
+Note for Node.js projects: some test runners discover files by name. If installing `devguard-skill/` inside the repository causes helper scripts to be picked up by tests or builds, configure the test command to target the project test folder explicitly, or install DevGuard in a tooling-ignored folder and reference `SKILL.md` from there.
+
 ## Codex
 
 Install globally for Codex on Linux, macOS or Git Bash:
@@ -86,3 +88,7 @@ python devguard-skill/scripts/validate-devguard.py devguard-skill
 ```
 
 The self-validation report is written to `reports/devguard-validation-report.md`.
+
+## Real-World Validation
+
+The repository includes a real-world validation report at `reports/devguard-real-world-validation.md`. It records a Node.js test project, installation by GitHub clone, bugfix simulation, unit tests, smoke test and stress test evidence.

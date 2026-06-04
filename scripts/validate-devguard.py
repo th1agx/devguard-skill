@@ -21,6 +21,7 @@ REQUIRED_FILES = [
     "scripts/project-map.py",
     "scripts/run-tests.py",
     "scripts/smoke-test.py",
+    "scripts/package.json",
     "scripts/stress-test.js",
 ]
 
