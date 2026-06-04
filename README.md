@@ -1,92 +1,105 @@
 # DevGuard Skill
 
-A cross-agent development discipline skill for SDD, planning, testing, smoke checks, stress checks and evidence-based delivery.
+Uma skill de disciplina de desenvolvimento para agentes de IA, focada em SDD, planejamento, testes, smoke tests, stress tests e entrega baseada em evidências.
 
-DevGuard Skill is a practical workflow for AI coding agents. It helps Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI, OpenCode and similar tools work with a repeatable development discipline instead of jumping from prompt to patch.
+**Descrição curta:** A cross-agent development discipline skill for SDD, planning, testing, smoke checks, stress checks and evidence-based delivery.
 
-## Problem It Solves
+DevGuard Skill é um workflow prático para agentes de desenvolvimento como Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI, OpenCode e outros LLMs/coding agents. Ela funciona por contexto/prompt usando o arquivo `SKILL.md`; não há integração nativa obrigatória com uma ferramenta específica.
 
-AI agents often move too fast: they infer architecture from fragments, skip tests, over-edit unrelated files and report confidence without evidence. DevGuard adds a lightweight operating path:
+## Problema Que Resolve
 
-1. Map the project.
-2. Write a spec.
-3. Plan a small implementation.
-4. Implement the smallest useful slice.
-5. Run unit tests when available.
-6. Run smoke checks where meaningful.
-7. Run basic stress checks when appropriate.
-8. Review the diff and deliver evidence.
+Agentes de IA muitas vezes avançam rápido demais: inferem arquitetura a partir de poucos arquivos, pulam testes, editam arquivos fora do escopo e entregam confiança sem evidência. A DevGuard adiciona um caminho leve e repetível:
 
-## What Is Included
+1. Mapear o projeto.
+2. Criar uma especificação.
+3. Planejar uma pequena implementação.
+4. Implementar a menor fatia útil.
+5. Rodar testes unitários quando existirem.
+6. Rodar smoke checks quando fizer sentido.
+7. Rodar stress checks básicos quando apropriado.
+8. Revisar o diff e entregar evidências.
 
-- `SKILL.md`: main agent instructions.
-- `prompts/`: reusable prompts for planning, implementation, testing, review and evidence.
-- `templates/`: fillable Markdown artifacts for specs, plans and reports.
-- `scripts/`: Python and Node utilities for stack detection, project mapping, tests, smoke checks and stress checks.
-- `docs/`: installation, workflow, command and compatibility guidance.
-- `examples/`: Laravel, Node and Python adaptation notes.
+## O Que Está Incluído
 
-## Install In A Project
+- `SKILL.md`: instruções principais para o agente.
+- `prompts/`: prompts reutilizáveis para planejamento, implementação, testes, revisão e evidências.
+- `templates/`: templates Markdown preenchíveis para specs, planos e relatórios.
+- `scripts/`: utilitários em Python e Node para detectar stack, mapear projeto, sugerir/rodar testes, smoke checks e stress checks.
+- `docs/`: instalação, workflow, comandos e compatibilidade.
+- `examples/`: notas de adaptação para Laravel, Node e Python.
 
-Copy this repository into a project or into a reusable agent skills directory.
+## Instalação Em Um Projeto
 
-Project-local install:
-
-```bash
-git clone <your-devguard-skill-repo-url> devguard-skill
-```
-
-Manual copy:
+Clone dentro do projeto:
 
 ```bash
-cp -R devguard-skill /path/to/your/project/devguard-skill
+git clone https://github.com/th1agx/devguard-skill.git devguard-skill
 ```
 
-Codex skill install:
+Depois diga ao agente:
+
+```text
+Use ./devguard-skill/SKILL.md as the workflow for this task.
+```
+
+Instalação global para Codex no Linux, macOS ou Git Bash:
 
 ```bash
 mkdir -p ~/.codex/skills
-cp -R devguard-skill ~/.codex/skills/devguard-skill
+git clone https://github.com/th1agx/devguard-skill.git ~/.codex/skills/devguard-skill
 ```
 
-Claude Code or Cursor project context:
+Instalação global para Codex no Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.codex\skills"
+git clone https://github.com/th1agx/devguard-skill.git "$HOME\.codex\skills\devguard-skill"
+```
+
+Usar como Git submodule:
 
 ```bash
-cp -R devguard-skill .devguard
+git submodule add https://github.com/th1agx/devguard-skill.git devguard-skill
 ```
 
-Then ask the agent to read `.devguard/SKILL.md` or `devguard-skill/SKILL.md`.
+Baixar ZIP pelo GitHub:
 
-## Use With Claude Code
+- Abra https://github.com/th1agx/devguard-skill
+- Clique em `Code`.
+- Clique em `Download ZIP`.
+- Extraia dentro do projeto.
+- Renomeie a pasta extraída para `devguard-skill`.
 
-Example prompt:
+## Uso Com Claude Code
+
+Exemplo de prompt:
 
 ```text
-Use DevGuard Skill from .devguard/SKILL.md. First map this project, then create a spec and implementation plan before changing code. Do not claim tests passed without command output.
+Use DevGuard Skill from ./devguard-skill/SKILL.md. First map this project, then create a spec and implementation plan before changing code. Do not claim tests passed without command output.
 Task: add password reset request rate limiting.
 ```
 
-## Use With Codex
+## Uso Com Codex
 
-Example prompt:
+Exemplo de prompt:
 
 ```text
 Use the DevGuard Skill in ./devguard-skill. Follow its map -> spec -> plan -> implement -> test -> review workflow. Implement only the smallest safe slice.
 Task: fix the API validation bug described below...
 ```
 
-## Use With Cursor
+## Uso Com Cursor
 
-Example prompt:
+Exemplo de prompt:
 
 ```text
 Apply DevGuard Skill. Use ./devguard-skill/SKILL.md as the working method. Produce a spec, plan and final evidence report. Keep changes scoped.
 Task: refactor the invoice calculation tests to cover discounts.
 ```
 
-## Generic LLM Use
+## Uso Genérico Com Qualquer LLM
 
-Paste `SKILL.md` or reference it as project context. Ask the agent to use the command-style workflows:
+Cole o `SKILL.md` ou referencie o arquivo como contexto do projeto. Peça para o agente usar os workflows em formato de comando:
 
 - `/map-project`
 - `/spec-task`
@@ -98,83 +111,83 @@ Paste `SKILL.md` or reference it as project context. Ask the agent to use the co
 - `/review-changes`
 - `/final-report`
 
-## Script Examples
+## Exemplos De Scripts
 
-Detect stack:
+Detectar stack:
 
 ```bash
 python devguard-skill/scripts/detect-stack.py .
 ```
 
-Create a project map:
+Criar mapa técnico do projeto:
 
 ```bash
 python devguard-skill/scripts/project-map.py . --output reports/task-map.md
 ```
 
-Suggest tests without running them:
+Sugerir testes sem executar:
 
 ```bash
 python devguard-skill/scripts/run-tests.py . --dry-run
 ```
 
-Run detected tests and save a report:
+Rodar testes detectados e salvar relatório:
 
 ```bash
 python devguard-skill/scripts/run-tests.py . --run
 ```
 
-Run smoke checks from a JSON config:
+Rodar smoke checks a partir de uma config JSON:
 
 ```bash
 python devguard-skill/scripts/smoke-test.py smoke.json --output reports/smoke-test-report.md
 ```
 
-Run a basic stress check:
+Rodar stress check básico:
 
 ```bash
 node devguard-skill/scripts/stress-test.js --url http://localhost:3000 --total 100 --concurrency 10 --timeout 5000
 ```
 
-Validate DevGuard itself:
+Validar a DevGuard:
 
 ```bash
 python devguard-skill/scripts/validate-devguard.py devguard-skill
 ```
 
-## Validation Status
+## Status De Validação
 
-Validated on 2026-06-04 in `D:\Programação\DevGuard Skill`.
+Validado em 2026-06-04 em ambiente local de desenvolvimento Windows.
 
-Environment:
+Ambiente:
 
 - `python --version`: Python 3.12.10
 - `py --version`: Python 3.12.10
 - `node --version`: v20.17.0
 - `npm --version`: 10.8.2
 
-Scripts tested:
+Scripts testados:
 
-- `python scripts/detect-stack.py`: passed.
-- `python scripts/project-map.py`: passed and generated `reports/task-map.md`.
-- `python scripts/run-tests.py --dry-run`: passed after correction; no test command was detected for this skill repository, so `reports/unit-test-report.md` records status `blocked`.
-- `python scripts/smoke-test.py --help`: passed.
-- `node scripts/stress-test.js --help`: passed.
-- `node scripts/stress-test.js --url <local temporary server> --total 5 --concurrency 2 --output reports/stress-test-report.md`: passed.
-- `python scripts/validate-devguard.py`: passed and generated `reports/devguard-validation-report.md`.
+- `python scripts/detect-stack.py`: passou.
+- `python scripts/project-map.py`: passou e gerou `reports/task-map.md`.
+- `python scripts/run-tests.py --dry-run`: passou após correção; nenhum comando de teste foi detectado neste repositório, então `reports/unit-test-report.md` registra status `blocked`.
+- `python scripts/smoke-test.py --help`: passou.
+- `node scripts/stress-test.js --help`: passou.
+- `node scripts/stress-test.js --url <servidor local temporário> --total 5 --concurrency 2 --output reports/stress-test-report.md`: passou.
+- `python scripts/validate-devguard.py`: passou e gerou `reports/devguard-validation-report.md`.
 
-Corrections made during validation:
+Correções feitas durante a validação:
 
-- `scripts/run-tests.py` now exits successfully for `--dry-run` when no test command is detected, while still recording the validation status as `blocked` in the unit test report.
-- `scripts/validate-devguard.py` was added to check required files, run safe script checks, run a temporary local HTTP stress check and write validation evidence.
-- `scripts/validate-devguard.py` resolves executables with `shutil.which` so Windows command shims such as `npm.cmd` are detected correctly.
+- `scripts/run-tests.py` agora sai com sucesso em `--dry-run` quando nenhum comando de teste é detectado, mas ainda registra status `blocked` no relatório de testes.
+- `scripts/validate-devguard.py` foi adicionado para verificar arquivos obrigatórios, rodar checks seguros, executar um stress check contra servidor HTTP local temporário e escrever evidências.
+- `scripts/validate-devguard.py` usa `shutil.which` para detectar corretamente shims do Windows, como `npm.cmd`.
 
-Blocked or not validated:
+Bloqueado ou não validado:
 
-- No real project unit test suite was executed with `--run`, because this skill repository does not define a test command.
-- Native integrations for Claude Code, Cursor, Gemini CLI, Copilot CLI and OpenCode were not runtime-tested; current compatibility remains prompt/context based.
+- Nenhuma suíte real de testes do projeto foi executada com `--run`, porque este repositório de skill não define comando de teste.
+- Integrações nativas para Claude Code, Cursor, Gemini CLI, Copilot CLI e OpenCode não foram testadas em runtime; a compatibilidade atual é por contexto/prompt.
 
-Commands used:
+Comandos usados:
 
 ```bash
 python --version
@@ -189,38 +202,42 @@ node scripts/stress-test.js --help
 python scripts/validate-devguard.py
 ```
 
-## Adaptation Notes
+## Notas De Adaptação
 
 Laravel/PHP:
 
-- Detects `composer.json`, `artisan`, `phpunit.xml`, Pest and Laravel migrations.
-- Likely tests: `php artisan test`, `vendor/bin/pest`, `vendor/bin/phpunit`.
-- Smoke checks usually target web routes and API endpoints.
+- Detecta `composer.json`, `artisan`, `phpunit.xml`, Pest e migrations Laravel.
+- Testes prováveis: `php artisan test`, `vendor/bin/pest`, `vendor/bin/phpunit`.
+- Smoke checks normalmente miram rotas web e endpoints de API.
 
 Node.js:
 
-- Detects `package.json`, npm/yarn/pnpm, Jest, Vitest, Vite, Next, React and Vue.
-- Uses package scripts when present.
-- Smoke and stress scripts work well for local HTTP apps.
+- Detecta `package.json`, npm/yarn/pnpm, Jest, Vitest, Vite, Next, React e Vue.
+- Usa scripts do `package.json` quando existem.
+- Scripts de smoke e stress funcionam bem para apps HTTP locais.
 
 Python:
 
-- Detects `pyproject.toml`, `requirements.txt`, pytest, Poetry and uv.
-- Likely tests: `pytest`, `python -m pytest`, or configured project commands.
-- Smoke checks can target FastAPI, Flask, Django or CLI endpoints through explicit config.
+- Detecta `pyproject.toml`, `requirements.txt`, pytest, Poetry e uv.
+- Testes prováveis: `pytest`, `python -m pytest` ou comandos configurados no projeto.
+- Smoke checks podem mirar FastAPI, Flask, Django ou endpoints definidos em config.
 
-## Limits
+## Limitações
 
-- DevGuard does not replace human review.
-- The stress script is a basic diagnostic, not professional performance testing.
-- Test detection is heuristic and should be confirmed by the agent.
-- Agent-specific installation formats may require local adaptation.
-- Compatibility is documented as guidance unless verified in your exact tool/runtime.
+- DevGuard não substitui revisão humana.
+- O script de stress é um diagnóstico básico, não um teste profissional de performance.
+- A detecção de testes é heurística e deve ser confirmada pelo agente.
+- Formatos de instalação específicos de agentes podem exigir adaptação local.
+- Compatibilidade é documentada como orientação, exceto quando validada no runtime exato da ferramenta.
+
+## License
+
+Este projeto é licenciado sob a MIT License. Consulte o arquivo [LICENSE](LICENSE) para detalhes.
 
 ## Roadmap
 
-- Add richer route discovery for Laravel, Express, FastAPI and Spring.
-- Add optional JSON output for CI usage.
-- Add adapters for agent-specific command registration.
-- Add example smoke configs for common stacks.
-- Add report aggregation into a single evidence pack.
+- Adicionar descoberta mais rica de rotas para Laravel, Express, FastAPI e Spring.
+- Adicionar saída JSON opcional para uso em CI.
+- Adicionar adapters para registro de comandos específicos por agente.
+- Adicionar configs de smoke test para stacks comuns.
+- Agregar relatórios em um pacote único de evidências.
