@@ -1,0 +1,4 @@
+display_name: DevGuard Skill
+short_description: Cross-agent SDD, planning, testing and evidence discipline for coding tasks.
+default_prompt: Use DevGuard Skill to map the project, create a spec, plan a small implementation slice, run available tests and deliver evidence-based results.
+
